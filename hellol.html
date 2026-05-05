@@ -1,0 +1,203 @@
+<!doctype html>
+<html>
+  <head>
+    <title>BumScare</title>
+    <link rel="stylesheet" href="style.css" />
+ <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+ <link rel="icon" type="image/x-icon" href="controller.png">
+  </head>
+
+  <body>
+    <p>If you can Guess Farahd's favorite subject</p>
+    <button onclick="el()" class="button">
+    <span class="button_lg">
+        <span class="button_sl"></span>
+        <span class="button_text">ENGEER-COMPUTER</span>
+    </span>
+    </button>
+
+    <button class="button" onclick="com()">
+    <span class="button_lg">
+        <span class="button_sl"></span>
+        <span class="button_text">COMPUTER-SCIENCE</span>
+    </span>
+    <button onclick="ma()"
+    class="button" >
+    <span class="button_lg">
+        <span class="button_sl"></span>
+        <span class="button_text">MATH</span>
+    </span>
+    </button>
+    <button
+      onclick="
+        score.wins = 0;
+        score.losses = 0;
+        localStorage.removeItem(score);
+        document.getElementById('hello').textContent = score.wins;
+        document.getElementById('helloo').textContent = score.losses;
+     
+     "
+     class="button"
+    >
+        <span class="button_lg">
+        <span class="button_sl"></span>
+        <span class="button_text">RESET</span>
+    </span>
+    </button>
+    <img src="images/pointing.png" alt="" />
+    <h4 id="hello"></h4>
+    <img src="images/bussiness-man.png" alt="" />
+    <h4 id="helloo"></h4>
+
+    <h2 style="color: white;">Html & Javascirpt</h2>
+
+    <!-- 3. YOUR CODE (Wrapped in pre/code and escaped) -->
+    <pre><code class="language-html">&lt;!doctype html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;title&gt;BumScare&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css" /&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;p&gt;If you can Guess Farahd's favorite subject&lt;/p&gt;
+    &lt;button onclick="el()" class="button"&gt;
+      &lt;span class="button_lg"&gt;
+          &lt;span class="button_sl"&gt;&lt;/span&gt;
+          &lt;span class="button_text"&gt;ENGEER-COMPUTER&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/button&gt;
+
+    &lt;button class="button" onclick="com()"&gt;
+      &lt;span class="button_lg"&gt;
+          &lt;span class="button_sl"&gt;&lt;/span&gt;
+          &lt;span class="button_text"&gt;COMPUTER-SCIENCE&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/button&gt;
+
+    &lt;button onclick="ma()" class="button" &gt;
+      &lt;span class="button_lg"&gt;
+          &lt;span class="button_sl"&gt;&lt;/span&gt;
+          &lt;span class="button_text"&gt;MATH&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/button&gt;
+
+    &lt;script&gt;
+      let score = JSON.parse(localStorage.getItem("score")) || { wins: 0, losses: 0 };
+
+      function getMove() {
+        const rondomNumber = Math.random();
+        if (rondomNumber &lt; 1 / 3) return "ENGEER-COMPUTER";
+        else if (rondomNumber &lt; 2 / 3) return "MATH";
+        else return "COMPUTER-SCIENCE";
+      }
+
+      function el() {
+        let farhadMove = getMove();
+        let result = (farhadMove === "ENGEER-COMPUTER") ? "You win" : "You lose";
+        
+        if (result === "You win") {
+          score.wins += 1;
+        } else {
+          score.losses += 1;
+        }
+        
+        localStorage.setItem("score", JSON.stringify(score));
+        alert(`You picked ENGEER-COMPUTER, Farhad picked \${farhadMove}, \${result}`);
+      }
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+    <!-- 4. PRISM JAVASCRIPT (The Brains) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script>
+      let score =
+        JSON.parse(localStorage.getItem("score")) || {
+          wins: 0,
+          losses: 0,
+        } ||
+        document.getElementById("hello") ||
+        document.getElementById("helloo");
+      function time() {
+        if (score.wins >= 20 || score.losses >= 20) {
+          setTimeout(() => {
+            location.reload();
+          }, 1000);
+        }
+      }
+      function getMove() {
+        const rondomNumber = Math.random();
+        if (rondomNumber < 1 / 3) return "ENGEER-COMPUTER";
+        else if (rondomNumber < 2 / 3) return "MATH";
+        else return "COMPUTER-SCIENCE";
+      }
+      function el() {
+        let farhadMove = getMove();
+        let result = "";
+        if (farhadMove === "ENGEER-COMPUTER") {
+          result = "You win";
+        } else {
+          result = "You lose";
+        }
+        if (result === "You win") {
+          score.wins += 1;
+          document.getElementById("hello").textContent = score.wins;
+        } else {
+          score.losses += 1;
+          document.getElementById("helloo").textContent = score.losses;
+        }
+        localStorage.setItem("score", JSON.stringify(score));
+        alert(
+          `You picked ENGEER-COMPUTER, Farhad picked ${farhadMove}, ${result}`,
+        );
+        time();
+      }
+      function com() {
+        let farhadMove = getMove();
+        let result = "";
+        if (farhadMove === "ENGEER-COMPUTER") {
+          result = "You win";
+        } else {
+          result = "You lose";
+        }
+        if (result === "You win") {
+          score.wins += 1;
+          document.getElementById("hello").textContent = score.wins;
+        } else {
+          score.losses += 1;
+          document.getElementById("helloo").textContent = score.losses;
+        }
+        localStorage.setItem("score", JSON.stringify(score));
+        alert(
+          `You picked ENGEER-COMPUTER, Farhad picked ${farhadMove}, ${result}`,
+        );
+        time();
+      }
+      function ma() {
+        let farhadMove = getMove();
+        let result = "";
+        if (farhadMove === "ENGEER-COMPUTER") {
+          result = "You win";
+        } else {
+          result = "You lose";
+        }
+        if (result === "You win") {
+          score.wins += 1;
+          document.getElementById("hello").textContent = score.wins;
+        } else if (result === "You lose") {
+          score.losses += 1;
+          document.getElementById("helloo").textContent = score.losses;
+        }
+
+        localStorage.setItem("score", JSON.stringify(score));
+        alert(
+          `You picked ENGEER-COMPUTER, Farhad picked ${farhadMove}, ${result}`,
+        );
+        time();
+        time();
+      }
+    </script>
+  </body>
+</html>
